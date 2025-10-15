@@ -1,0 +1,16 @@
+%%{init: {'theme':'base', 'themeVariables': { 'fontSize':'12px'}}}%%
+flowchart TD
+    Start([开始]) --> CallSDK[调用 Supplier SDK<br/>拉取酒店详情]
+    
+    CallSDK --> CheckReturn{HotelDetail<br/>是否存在?}
+    
+    CheckReturn -->|不存在| DeleteMapping[删除 yoyo_hotel_mapping]
+    DeleteMapping --> End([结束])
+    
+    CheckReturn -->|存在| CheckMapping{yoyo_hotel_mapping<br/>是否存在?}
+    
+    CheckMapping -->|存在| UpdateMapping[更新 yoyo_hotel_mapping]
+    UpdateMapping --> End
+    
+    CheckMapping -->|不存在| InsertChannel[Insert 到 yoyo_channel_hotel]
+    InsertChannel --> End
